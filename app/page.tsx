@@ -1,7 +1,6 @@
 "use client"
 
-import React, { useRef, useEffect, useState, useCallback } from "react"
-import { IntroAnimation, INTRO_DURATION_MS, HERO_REVEAL_MS } from "@/components/intro-animation"
+import React, { useRef, useEffect, useState } from "react"
 import { AgentInterface } from "@/components/agent-interface"
 import { PixelIcon } from "@/components/pixel-icon"
 import { LiveAgentFeed, LiveAgentCounter } from "@/components/live-agent-feed"
@@ -79,15 +78,12 @@ function Tag({ children }: { children: React.ReactNode }) {
 export default function AgenticPage() {
   const [email, setEmail] = useState("")
   const [submitted, setSubmitted] = useState(false)
-  const [heroReady, setHeroReady] = useState(false)
+  const [heroReady, setHeroReady] = useState(true)
   const [videoReady, setVideoReady] = useState(false)
-  const handleIntroDone = useCallback(() => {
-    setHeroReady(true)
-  }, [])
 
-  // Start video zoom slightly before hero content reveals, for seamless overlap
+  // Kick off the video zoom right away on mount
   useEffect(() => {
-    const t = setTimeout(() => setVideoReady(true), HERO_REVEAL_MS)
+    const t = setTimeout(() => setVideoReady(true), 50)
     return () => clearTimeout(t)
   }, [])
 
@@ -100,9 +96,6 @@ export default function AgenticPage() {
 
   return (
     <div className="bg-[#F5F4F0] text-[#111] min-h-screen font-sans antialiased">
-
-      {/* ── INTRO ANIMATION ───────────────────────────────────────────────── */}
-      <IntroAnimation onDone={handleIntroDone} />
 
       {/* ── STICKY NAV ────────────────────────────────────────────────────── */}
       <MobileNav />
