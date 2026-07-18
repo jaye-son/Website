@@ -79,13 +79,6 @@ export default function AgenticPage() {
   const [email, setEmail] = useState("")
   const [submitted, setSubmitted] = useState(false)
   const [heroReady, setHeroReady] = useState(true)
-  const [videoReady, setVideoReady] = useState(false)
-
-  // Kick off the video zoom right away on mount
-  useEffect(() => {
-    const t = setTimeout(() => setVideoReady(true), 50)
-    return () => clearTimeout(t)
-  }, [])
 
   const handleMouse = (e: React.MouseEvent<HTMLDivElement>) => {
     const el = e.currentTarget
@@ -103,7 +96,7 @@ export default function AgenticPage() {
       {/* ── HERO ──────────────────────────────────────────────────────────── */}
       <section className="relative h-screen overflow-hidden">
 
-        {/* Video background — zooms in once intro is done */}
+        {/* Video background — plays at correct ratio, no zoom popup */}
         <video
           autoPlay
           loop
@@ -111,10 +104,6 @@ export default function AgenticPage() {
           playsInline
           className="absolute inset-0 w-full h-full object-cover z-0"
           src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/agentic-hero-9yW3wnTNMfn2U6lsVhTTZSJFEvAoSj.mp4"
-          style={{
-            transform: videoReady ? "scale(1.05)" : "scale(0.85)",
-            transition: "transform 2s cubic-bezier(0.16, 1, 0.3, 1)",
-          }}
         />
 
 
