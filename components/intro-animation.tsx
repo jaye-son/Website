@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 
-const LETTERS = ["A", "G", "E", "N", "T", "I", "C"]
+const LETTERS = ["J", "I", "E", "U", "N", " ", "J", "A", "Y", "E", " ", "S", "O", "N"]
 
 const LETTER_IN_STAGGER  = 90    // ms between each letter appearing
 const LETTER_IN_DUR      = 700   // duration of each letter appear transition
