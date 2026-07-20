@@ -3,11 +3,10 @@
 import { useState } from "react"
 
 const NAV_LINKS = [
-  { label: "Platform",     href: "#platform" },
-  { label: "Agents",       href: "#agents" },
-  { label: "Workflow",     href: "#workflow" },
-  { label: "Integrations", href: "#integrations" },
-  { label: "Pricing",      href: "#pricing" },
+  { label: "About",     href: "#platform" },
+  { label: "Resume",    href: "#agents" },
+  { label: "Portfolio", href: "#workflow" },
+  { label: "Vlog",      href: "#integrations" },
 ]
 
 const NAV_STYLE = {
@@ -31,10 +30,10 @@ export function MobileNav() {
           className="flex items-center justify-between px-5 py-3 rounded-2xl border border-black/[0.06]"
           style={NAV_STYLE}
         >
-          <span className="font-pixel text-xs tracking-[0.25em] text-black/70">Jieun Jaye Son</span>
+          <span className="text-xs tracking-[0.25em] text-black/70" style={{ fontFamily: '"Roboto", sans-serif' }}>Jieun Jaye Son</span>
 
           {/* Desktop links */}
-          <div className="hidden md:flex items-center gap-7" style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}>
+          <div className="hidden md:flex items-center gap-12" style={{ fontFamily: '"Roboto", sans-serif', fontWeight: 700 }}>
             {NAV_LINKS.map(l => (
               <a
                 key={l.label}
@@ -47,8 +46,8 @@ export function MobileNav() {
           </div>
 
           <div className="flex items-center gap-2">
-            <button className="text-[11px] px-4 py-2 rounded-xl border border-black/10 text-black/60 hover:text-black hover:border-black/20 hover:bg-black/[0.03] transition-all duration-200 tracking-wide hidden md:block" style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}>
-              START BUILDING
+            <button className="text-[11px] px-4 py-2 rounded-xl border border-black/10 text-black/60 hover:text-black hover:border-black/20 hover:bg-black/[0.03] transition-all duration-200 tracking-wide hidden md:block" style={{ fontFamily: '"Roboto", sans-serif', fontWeight: 700 }}>
+              Contact
             </button>
 
             {/* Burger — mobile only */}
@@ -98,14 +97,14 @@ export function MobileNav() {
                 href={l.href}
                 onClick={close}
                 className="px-4 py-3 text-sm text-black/60 hover:text-black hover:bg-black/[0.03] rounded-xl transition-colors tracking-wide"
-                style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}
+                style={{ fontFamily: '"Roboto", sans-serif', fontWeight: 700 }}
               >
                 {l.label}
               </a>
             ))}
             <div className="mt-1 px-2 pb-1">
-              <button className="w-full text-[11px] px-4 py-2.5 rounded-xl border border-black/10 text-black/60 hover:text-black hover:border-black/20 hover:bg-black/[0.03] transition-all duration-200 tracking-wide" style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}>
-                START BUILDING
+              <button className="w-full text-[11px] px-4 py-2.5 rounded-xl border border-black/10 text-black/60 hover:text-black hover:border-black/20 hover:bg-black/[0.03] transition-all duration-200 tracking-wide" style={{ fontFamily: '"Roboto", sans-serif', fontWeight: 700 }}>
+                Contact
               </button>
             </div>
           </div>
