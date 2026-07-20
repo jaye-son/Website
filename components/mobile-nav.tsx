@@ -3,7 +3,7 @@
 import { useState } from "react"
 
 const NAV_LINKS = [
-  { label: "Platform",     href: "#platform" },
+  { label: "About",        href: "#platform" },
   { label: "Agents",       href: "#agents" },
   { label: "Workflow",     href: "#workflow" },
   { label: "Integrations", href: "#integrations" },
