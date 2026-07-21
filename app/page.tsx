@@ -5,6 +5,7 @@ import { AgentInterface } from "@/components/agent-interface"
 import { LiveAgentFeed, LiveAgentCounter } from "@/components/live-agent-feed"
 import { RevealText } from "@/components/reveal-text"
 import { StackingAgentCards } from "@/components/stacking-agent-cards"
+import { Resume } from "@/components/resume"
 import { MobileNav } from "@/components/mobile-nav"
 
 // ─── Intersection Observer hook ──────────────────────────────────────────────
@@ -234,24 +235,15 @@ export default function AgenticPage() {
       {/* ── BUILD YOUR AGENTS (4 cards) ───────────────────────────────────── */}
       <section id="agents" className="py-32 px-6 md:px-12 lg:px-20 border-t border-black/[0.06]">
         <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-16">
-            <div>
-              <Tag>Resume</Tag>
-              <RevealText className="mt-5 text-4xl md:text-5xl font-light tracking-tight leading-[1.05]">
-                {"Plug-and-play agents\nready to deploy."}
-              </RevealText>
-            </div>
-            <p className="text-sm text-black/45 leading-relaxed max-w-xs">
-              Start with a pre-built agent or compose your own from primitives. Every agent is versioned, testable, and observable.
-            </p>
+          <div className="mb-16">
+            <Tag>Resume</Tag>
           </div>
-
-          <StackingAgentCards />
+          <Resume />
         </div>
       </section>
 
       {/* ── HOW IT WORKS ──────────────────────────────────────────────────── */}
-      <section id="workflow" className="py-32 px-6 md:px-12 lg:px-20 border-t border-black/[0.06] overflow-hidden">
+      <section id="workflow" className="py-32 px-6 md:px-12 lg:px-20 border-t border-black/[0.06]">
         <div className="max-w-6xl mx-auto">
           <div className="mb-16">
             <Tag>Portfolio</Tag>
@@ -260,38 +252,7 @@ export default function AgenticPage() {
             </RevealText>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-3" onMouseMove={handleMouse}>
-            {[
-              { n: "01", title: "Define",  desc: "Describe your agent in plain language. Set objectives, tools, and boundaries.", delay: 0,   img: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/define-5aafAmGBrxZpOqJ3XLHY3n3qzC2I5K.png" },
-              { n: "02", title: "Compose", desc: "Chain agents together in the visual editor. Wire triggers, conditions, and outputs.", delay: 80,  img: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/compose-5RT5VR4f1Y3GoFmovqTKLTG4UXp3g2.png" },
-              { n: "03", title: "Test",    desc: "Run sandboxed simulations. Inspect every decision in the execution trace.", delay: 140, img: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/test-zm8guZwxJHtwWsJ7XO4B0CF7GzlNK8.png" },
-              { n: "04", title: "Deploy",  desc: "Push globally in one click. Agents auto-scale, self-heal, and report back.", delay: 200, img: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/deploy-an8fgHSLzniojkcmRyGGIFQUJF9T5J.png" },
-            ].map((step) => (
-              <BentoCard key={step.n} className="relative overflow-hidden flex flex-col min-h-[320px]" delay={step.delay}>
-                {/* Image at top — mask fades it out strongly before the bottom edge */}
-                <div className="absolute inset-x-0 top-0 h-56 pointer-events-none">
-                  <img
-                    src={step.img}
-                    alt={step.title}
-                    className="w-full h-full object-cover object-top"
-                    style={{
-                      maskImage: "linear-gradient(to bottom, black 0%, black 30%, transparent 80%)",
-                      WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 30%, transparent 80%)",
-                    }}
-                  />
-                </div>
-                {/* Number top-left */}
-                <div className="relative z-10 p-7">
-                  <span className="font-pixel text-[11px] text-black/20 tracking-widest block">{step.n}</span>
-                </div>
-                {/* Text pushed further down */}
-                <div className="relative z-10 px-7 pb-7 mt-auto pt-16">
-                  <h3 className="text-2xl font-light mb-3">{step.title}</h3>
-                  <p className="text-sm text-black/45 leading-relaxed">{step.desc}</p>
-                </div>
-              </BentoCard>
-            ))}
-          </div>
+          <StackingAgentCards />
         </div>
       </section>
 
