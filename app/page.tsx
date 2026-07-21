@@ -2,7 +2,6 @@
 
 import React, { useRef, useEffect, useState } from "react"
 import { AgentInterface } from "@/components/agent-interface"
-import { PixelIcon } from "@/components/pixel-icon"
 import { LiveAgentFeed, LiveAgentCounter } from "@/components/live-agent-feed"
 import { RevealText } from "@/components/reveal-text"
 import { StackingAgentCards } from "@/components/stacking-agent-cards"
@@ -161,8 +160,7 @@ export default function AgenticPage() {
       <section id="platform" className="py-32 px-6 md:px-12 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <div className="mb-16">
-            <PixelIcon type="platform" size={40} />
-            <div className="mt-4"><Tag>About</Tag></div>
+            <Tag>About</Tag>
             <RevealText className="mt-5 text-4xl md:text-5xl lg:text-6xl font-light tracking-tight leading-[1.05]">
               {"Everything you need\nto ship agents."}
             </RevealText>
@@ -238,8 +236,7 @@ export default function AgenticPage() {
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-16">
             <div>
-              <PixelIcon type="agents" size={40} />
-              <div className="mt-4"><Tag>Resume</Tag></div>
+              <Tag>Resume</Tag>
               <RevealText className="mt-5 text-4xl md:text-5xl font-light tracking-tight leading-[1.05]">
                 {"Plug-and-play agents\nready to deploy."}
               </RevealText>
@@ -257,8 +254,7 @@ export default function AgenticPage() {
       <section id="workflow" className="py-32 px-6 md:px-12 lg:px-20 border-t border-black/[0.06] overflow-hidden">
         <div className="max-w-6xl mx-auto">
           <div className="mb-16">
-            <PixelIcon type="workflow" size={40} />
-            <div className="mt-4"><Tag>Portfolio</Tag></div>
+            <Tag>Portfolio</Tag>
             <RevealText className="mt-5 text-4xl md:text-5xl font-light tracking-tight leading-[1.05]">
               {"From idea to running agent\nin four steps."}
             </RevealText>
@@ -304,8 +300,7 @@ export default function AgenticPage() {
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-16">
             <div>
-              <PixelIcon type="integrations" size={40} />
-              <div className="mt-4"><Tag>Vlog</Tag></div>
+              <Tag>Vlog</Tag>
               <RevealText className="mt-5 text-4xl md:text-5xl font-light tracking-tight leading-[1.05]">
                 {"Connect any tool.\nControl any system."}
               </RevealText>
