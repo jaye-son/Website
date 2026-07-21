@@ -134,7 +134,7 @@ export default function AgenticPage() {
           </h1>
 
           {/* 3 metrics — staggered after title */}
-          <div className="flex gap-4 sm:gap-8 md:gap-12">
+          <div className="flex gap-4 sm:gap-12 md:gap-16 lg:gap-20">
             {([
               { value: "3", label: "Majors", detail: ["Economics", "Software Engineering", "English Literature and Languages"] },
               { value: "10,000+", label: "Data Points", detail: "Analyzed with Python Colab" },
