@@ -136,9 +136,9 @@ export default function AgenticPage() {
           {/* 3 metrics — staggered after title */}
           <div className="flex gap-8 sm:gap-12">
             {[
-              { value: "50M+", label: "Tasks" },
-              { value: "99.9%", label: "Uptime" },
-              { value: "180+", label: "Countries" },
+              { value: "10,000+", label: "Data Points Analyzed with Python Colab" },
+              { value: "0%", label: "Hallucination" },
+              { value: "3", label: "Majors: Economics · Software Engineering · English Literature and Languages" },
             ].map((stat, i) => (
               <div
                 key={i}
@@ -150,7 +150,7 @@ export default function AgenticPage() {
                 }}
               >
                 <div className="text-3xl sm:text-4xl text-[#111] font-light tracking-tight" style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}>{stat.value}</div>
-                <div className="text-xs text-black/40 tracking-widest uppercase mt-1" style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}>{stat.label}</div>
+                <div className="text-xs text-black/40 tracking-widest uppercase mt-1 max-w-[140px] sm:max-w-[200px] leading-relaxed" style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}>{stat.label}</div>
               </div>
             ))}
           </div>
