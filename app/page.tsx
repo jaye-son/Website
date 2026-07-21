@@ -118,10 +118,10 @@ export default function AgenticPage() {
         <div className="h-20" />
 
         {/* Title + metrics — anchored to bottom left */}
-        <div className="absolute inset-x-0 bottom-0 z-30 flex flex-col px-6 md:px-12 pb-12 max-w-3xl">
+        <div className="absolute inset-x-0 bottom-0 z-30 flex flex-col px-6 md:px-12 pb-6 sm:pb-12 max-w-3xl">
           {/* Title */}
           <h1
-            className="text-6xl sm:text-7xl md:text-8xl font-light text-[#111] leading-[1.0] tracking-tight mb-10"
+            className="text-6xl sm:text-7xl md:text-8xl font-light text-[#111] leading-[1.0] tracking-tight mb-6 sm:mb-10"
             style={{
               fontFamily: '"Roboto", sans-serif',
               opacity: heroReady ? 1 : 0,
@@ -134,12 +134,12 @@ export default function AgenticPage() {
           </h1>
 
           {/* 3 metrics — staggered after title */}
-          <div className="flex gap-8 sm:gap-12">
-            {[
-              { value: "10,000+", label: "Data Points Analyzed with Python Colab" },
-              { value: "0%", label: "Hallucination" },
-              { value: "3", label: "Majors: Economics · Software Engineering · English Literature and Languages" },
-            ].map((stat, i) => (
+          <div className="flex gap-4 sm:gap-8 md:gap-12">
+            {([
+              { value: "3", label: "Majors", detail: ["Economics", "Software Engineering", "English Literature and Languages"] },
+              { value: "10,000+", label: "Data Points", detail: "Analyzed with Python Colab" },
+              { value: "0%", label: "Hallucination", detail: undefined },
+            ] as { value: string; label: string; detail?: string | string[] }[]).map((stat, i) => (
               <div
                 key={i}
                 style={{
@@ -150,7 +150,22 @@ export default function AgenticPage() {
                 }}
               >
                 <div className="text-3xl sm:text-4xl text-[#111] font-light tracking-tight" style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}>{stat.value}</div>
-                <div className="text-xs text-black/40 tracking-widest uppercase mt-1 max-w-[140px] sm:max-w-[200px] leading-relaxed" style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}>{stat.label}</div>
+                <div className="text-xs text-black/40 tracking-widest uppercase mt-1" style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}>{stat.label}</div>
+                {stat.detail && (
+                  Array.isArray(stat.detail) ? (
+                    <div className="mt-2.5 max-w-[96px] sm:max-w-[210px] space-y-1.5" style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}>
+                      {stat.detail.map((line) => (
+                        <div key={line} className="text-xs text-black/30 normal-case tracking-normal leading-relaxed">
+                          {line}
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="text-xs text-black/30 normal-case tracking-normal mt-2.5 max-w-[96px] sm:max-w-[210px] leading-relaxed" style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}>
+                      {stat.detail}
+                    </div>
+                  )
+                )}
               </div>
             ))}
           </div>
