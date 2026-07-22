@@ -1,16 +1,13 @@
 import React from "react"
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono, IBM_Plex_Sans, Roboto } from 'next/font/google'
-import { Courier_Prime } from 'next/font/google'
+import { Libre_Franklin, Inter, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { DevClickToComponent } from '@/components/dev-click-to-component'
 import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
-const _courierPrime = Courier_Prime({ weight: ["400", "700"], subsets: ["latin"] });
-const _ibmPlexSans = IBM_Plex_Sans({ weight: ["300", "400", "500", "600"], subsets: ["latin"] });
-const _roboto = Roboto({ weight: ["400", "700"], subsets: ["latin"] });
+const libreFranklin = Libre_Franklin({ weight: ["300", "400", "500", "600", "700"], subsets: ["latin"], variable: "--font-libre-franklin" });
+const inter = Inter({ weight: ["300", "400", "500", "600"], subsets: ["latin"], variable: "--font-inter" });
+const jetbrainsMono = JetBrains_Mono({ weight: ["400", "500"], subsets: ["latin"], variable: "--font-jetbrains-mono" });
 
 export const metadata: Metadata = {
   title: 'Jieun Jaye Son Portfolio',
@@ -55,7 +52,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`font-sans antialiased`}>
+      <body
+        className={`${libreFranklin.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
+        style={{ fontFamily: "var(--font-inter), sans-serif" }}
+      >
         {children}
         <Analytics />
         <DevClickToComponent />

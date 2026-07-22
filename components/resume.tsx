@@ -1,263 +1,194 @@
 "use client"
 
-import { useState, type ReactNode } from "react"
+import { useState } from "react"
+import { ChevronRight } from "lucide-react"
+import { SectionLabel } from "@/components/section-label"
+import { PRIMARY, FOREGROUND, MUTED_FG, FONT_HEAD, FONT_MONO, ORG_URLS } from "@/components/theme"
 
 type ExperienceEntry = {
-  company: string
-  location: string
+  org: string
+  orgSub: string
   role: string
-  dates: string
-  summary: string
-  bullets: { label: string; text: string; stat?: string }[]
-}
-
-type EducationEntry = {
-  school: string
+  period: string
   location: string
-  degree?: string
-  dates: string
-  note?: string
+  summary: string
+  bullets: { tag: string; text: string }[]
 }
 
 const EXPERIENCE: ExperienceEntry[] = [
   {
-    company: "Lightwood Partners, Boutique Investment Bank",
-    location: "Seoul, Republic of Korea",
+    org: "Lightwood Partners",
+    orgSub: "Boutique Investment Bank",
     role: "Research Analyst",
-    dates: "Dec 2024 – July 2025",
-    summary:
-      "Sourced 5+ buy-side M&A targets, structured 10+ venture debt facilities, and published 2 FN Guide equity research reports, serving clients across 3 sectors (Consumer Goods, Healthcare, TMT). Under senior supervision, conducted market research utilizing web scraping techniques and Excel modeling to profile target companies' business models. Independently designed Lightwood Partners' website, saving 100% in development costs.",
-    bullets: [
-      {
-        label: "Buyside Client",
-        text: "Sourced 5+ acquisition targets for a client seeking KRW 50B+ buyout by contacting VP-level sell-side advisors for the creation of a buy-side M&A pitchbook",
-        stat: "KRW 50B+",
-      },
-      {
-        label: "Startup Client",
-        text: "Identified 10+ venture debt providers and researched factoring options (i.e., accounts receivable factoring) for a startup seeking KRW 2B funding",
-        stat: "KRW 20B+",
-      },
-      {
-        label: "Buyside Client",
-        text: "Attended 3 Venture Capital networking events to source investors, while creating the Confidential Information Memorandum for a KRW 15B+ company",
-        stat: "KRW 15B+",
-      },
-      {
-        label: "Media Coverage",
-        text: "Published 2 FN Guide pharmaceutical equity research reports, which earned over 4+ media coverage",
-        stat: "4+",
-      },
-    ],
-  },
-  {
-    company: "Financial Academic Association FCB",
+    period: "Dec 2024 – Jul 2025",
     location: "Seoul, Republic of Korea",
-    role: "Academic Analyst",
-    dates: "Aug 2024 – Sep 2024",
     summary:
-      "Developed KRW 1.1T+ M&A strategy for Eugene Corporation's acquisition of Sampyo Cement, finalizing it with the presentation of Confidential Information Memorandum.",
+      "Sourced 5+ buy-side M&A targets, structured 10+ venture debt facilities, and published 2 FN Guide equity research reports across Consumer Goods, Healthcare, and TMT sectors.",
     bullets: [
-      {
-        label: "Company CIM",
-        text: "Conducted full research cycle analyzing company fundamentals (Company Profile, Financial Statements, Trading Comparables, Transaction Comparables) and industry dynamics (Industry Analysis, Macroeconomic Factors, Commodity Prices), building layered financial models (Discounted Cash Flow, Internal Rate of Return) to produce football field visualization for the buy-side Information Memorandum",
-        stat: "KRW 1.1T+",
-      },
+      { tag: "Buy-side M&A Pitchbook", text: "Sourced 5+ acquisition targets for a client seeking KRW 50B+ buyout by contacting VP-level sell-side advisors for the creation of a buy-side M&A pitchbook." },
+      { tag: "Strategic Capital Advisory", text: "Identified 10+ venture debt providers and researched factoring options for a startup seeking KRW 2B funding." },
+      { tag: "Vendor Due Diligence", text: "Attended 3 VC networking events to source investors while creating the Confidential Information Memorandum for a KRW 15B+ company." },
+      { tag: "Equity Research", text: "Published 2 FN Guide pharmaceutical equity research reports, earning 4+ media coverage." },
     ],
   },
   {
-    company: "Korean Energy Institute of Research (KIER)",
+    org: "Financial Academic Association FCB",
+    orgSub: "",
+    role: "Academic Analyst",
+    period: "Aug 2024 – Sep 2024",
+    location: "Seoul, Republic of Korea",
+    summary:
+      "Developed KRW 1.1T+ M&A strategy for Eugene Corporation's acquisition of Sampyo Cement, finalizing with a Confidential Information Memorandum.",
+    bullets: [
+      { tag: "Financial Modeling", text: "Conducted full research cycle on company fundamentals and industry dynamics, building layered financial models (DCF, IRR) to produce football field visualizations for the buy-side IM." },
+      { tag: "Certificate", text: "FCB IB Analyst — Certificate of Completion (Sep 2024)." },
+    ],
+  },
+  {
+    org: "Korean Energy Institute of Research (KIER)",
+    orgSub: "Platform Research Department",
+    role: "Summer Data Analyst",
+    period: "Jun 2020 – Aug 2020",
     location: "Daejeon, Republic of Korea",
-    role: "Summer Data Analyst at Platform Research Department",
-    dates: "Jun 2020 – Aug 2020",
     summary:
       "Conducted data analysis and NLP research for government energy projects. Identified market opportunity for urban-optimized solar panels in Korea's high-density areas.",
     bullets: [
-      {
-        label: "Datapoints Data Analysis",
-        text: "Analyzed 10,000+ datapoints using statistical and spatial methods (univariate/bivariate EDA, GIS validation); validated hypothesis that south-facing urban buildings receive 60% more diffuse vs. direct irradiance, identifying market opportunities for urban-optimized solar panels",
-        stat: "10,000+",
-      },
-      {
-        label: "Hallucination",
-        text: "Built NLP pipeline implementing LDA topic modeling on 500+ papers; created PCA-based visualization maps achieving 0% hallucination rate vs. LLM approaches",
-        stat: "0%",
-      },
+      { tag: "Solar Irradiance Analysis", text: "Analyzed 10,000+ data points using statistical and spatial methods (EDA, GIS validation); validated that south-facing urban buildings receive 60% more diffuse vs. direct irradiance." },
+      { tag: "Academic Trend Analysis", text: "Built NLP pipeline implementing LDA topic modeling on 500+ papers; created PCA-based visualization maps achieving 0% hallucination rate vs. LLM approaches." },
     ],
   },
 ]
 
-const EDUCATION: EducationEntry[] = [
-  {
-    school: "Ewha Womans University",
-    location: "Seoul, Republic of Korea",
-    degree: "Bachelor's Degree in Economics",
-    dates: "Mar 2022 – Aug 2025",
-    note: "Relevant Coursework: Corporate Finance, Microeconomics, Macroeconomics, Regression Analysis",
-  },
-  {
-    school: "Chungnam National University (Dual Degree)",
-    location: "Daejeon, Republic of Korea",
-    degree: "Bachelor's Degree in Software Engineering and English Language & Literature",
-    dates: "Mar 2017 – Feb 2021",
-    note: "Awarded academic scholarship, 4-year",
-  },
-  {
-    school: "Exchange Student at Technical University Berlin",
-    location: "Berlin, Germany",
-    dates: "Dec 2019 – Jan 2020",
-  },
-  {
-    school: "Exchange Student at Stony Brook University",
-    location: "New York, USA",
-    dates: "Jul 2019 – Aug 2019",
-  },
+const EDUCATION = [
+  { school: "Ewha Womans University", degree: "Bachelor's Degree in Economics", period: "Mar 2022 – Aug 2025", location: "Seoul, Republic of Korea", note: "Relevant Coursework: Corporate Finance, Microeconomics, Macroeconomics, Regression Analysis" },
+  { school: "Chungnam National University", degree: "Bachelor's Degree in Software Engineering & English Language and Literature", period: "Mar 2017 – Feb 2021", location: "Daejeon, Republic of Korea", note: "Awarded 4-year academic scholarship" },
+  { school: "Technical University Berlin", degree: "Exchange Student", period: "Dec 2019 – Jan 2020", location: "Berlin, Germany", note: "" },
+  { school: "Stony Brook University", degree: "Exchange Student", period: "Jul 2019 – Aug 2019", location: "New York, USA", note: "" },
 ]
 
-function ContactLink({ href, children }: { href: string; children: ReactNode }) {
-  const external = href.startsWith("http")
-  return (
-    <a
-      href={href}
-      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="inline-flex items-center gap-1 text-black/60 underline decoration-black/20 underline-offset-2 hover:text-black hover:decoration-black/40 transition-colors"
-    >
-      {children}
-      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0">
-        <path d="M7 17 17 7M9 7h8v8" />
-      </svg>
-    </a>
-  )
-}
+const SKILLS_DATA = [
+  { cat: "Finance", items: ["Equity Research", "DCF", "Vendor Due Diligence"] },
+  { cat: "Programming", items: ["Python", "Excel VBA", "Pandas", "Matplotlib", "R", "Google Colab", "SQL", "BeautifulSoup"] },
+  { cat: "Tools", items: ["Microsoft Office Suite", "UX / UI Design", "Web Scraping", "NLP / LDA", "GIS Analysis", "AI Prompting"] },
+  { cat: "Languages", items: ["Korean (Native)", "English (Fluent — 5+ yrs London)"] },
+]
 
-function ExperienceItem({ item, defaultOpen = false }: { item: ExperienceEntry; defaultOpen?: boolean }) {
+function ExperienceRow({ exp, defaultOpen }: { exp: ExperienceEntry; defaultOpen: boolean }) {
   const [open, setOpen] = useState(defaultOpen)
-
   return (
-    <div className="border-b border-black/[0.06] last:border-b-0">
+    <div className="bg-white">
       <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        className="w-full text-left py-6 flex items-start gap-4 cursor-pointer group -mx-3 px-3 rounded-md hover:bg-black/[0.02] transition-colors"
+        onClick={() => setOpen(!open)}
+        className="w-full text-left px-6 py-5 flex items-start gap-4 hover:bg-[#EEF5FB]/40 transition-colors group"
       >
         <div className="flex-1 min-w-0">
-          <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
-            <div>
-              <div className="text-[11px] tracking-widest uppercase text-black/35">
-                {item.company} · {item.location}
-              </div>
-              <div className="text-lg md:text-xl font-light mt-1">{item.role}</div>
-            </div>
-            <div className="text-xs text-black/35 whitespace-nowrap">{item.dates}</div>
+          <div className="flex flex-wrap items-baseline gap-2 mb-0.5">
+            <span className="text-sm font-semibold" style={{ color: FOREGROUND, fontFamily: FONT_HEAD }}>{exp.role}</span>
+            <span className="text-xs" style={{ color: MUTED_FG }}>—</span>
+            <a
+              href={ORG_URLS[exp.org]}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="text-sm font-medium hover:underline underline-offset-2"
+              style={{ color: PRIMARY }}
+            >
+              {exp.org}
+            </a>
+            {exp.orgSub && <span className="text-xs" style={{ color: MUTED_FG }}>({exp.orgSub})</span>}
           </div>
-          <p className="text-sm text-black/45 leading-relaxed max-w-2xl mt-2">{item.summary}</p>
+          <div className="flex flex-wrap gap-3 text-xs" style={{ color: MUTED_FG, fontFamily: FONT_MONO }}>
+            <span>{exp.period}</span>
+            <span style={{ color: "rgba(0,108,180,0.14)" }}>·</span>
+            <span>{exp.location}</span>
+          </div>
         </div>
-
-        <span
-          aria-hidden="true"
-          className="mt-1 inline-flex items-center justify-center w-7 h-7 rounded-full border border-black/10 text-black/45 group-hover:border-black/30 group-hover:text-black/80 transition-colors shrink-0"
-        >
-          <svg
-            width="11"
-            height="11"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.25"
-            className={`transition-transform duration-300 ${open ? "rotate-45" : ""}`}
-          >
-            <path d="M12 5v14M5 12h14" />
-          </svg>
-        </span>
+        <ChevronRight
+          size={15}
+          className={`mt-1 flex-shrink-0 transition-transform duration-200 ${open ? "rotate-90" : ""}`}
+          style={{ color: open ? PRIMARY : MUTED_FG }}
+        />
       </button>
-
-      <div
-        className="grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
-        style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
-      >
-        <div className="overflow-hidden">
-          <ul className="pb-6 divide-y divide-black/[0.05] max-w-2xl">
-            {item.bullets.map((b, i) => (
-              <li key={`${b.label}-${i}`} className="flex gap-4 sm:gap-5 py-3 first:pt-0">
-                <div className="w-16 sm:w-20 shrink-0 pt-0.5">
-                  <span className="text-xl sm:text-2xl font-light tabular-nums text-black/75">
-                    {b.stat ?? "–"}
-                  </span>
-                </div>
-                <div className="min-w-0">
-                  <div className="text-sm font-medium text-black/70">{b.label}</div>
-                  <p className="text-sm text-black/45 leading-relaxed mt-0.5">{b.text}</p>
-                </div>
+      {open && (
+        <div className="px-6 pb-6 border-t" style={{ borderColor: "rgba(0,108,180,0.14)" }}>
+          <p className="text-sm mt-4 mb-4 leading-relaxed max-w-2xl" style={{ color: MUTED_FG }}>{exp.summary}</p>
+          <ul className="space-y-2.5">
+            {exp.bullets.map((b) => (
+              <li key={b.tag} className="flex gap-3 text-sm leading-relaxed" style={{ color: MUTED_FG }}>
+                <ChevronRight size={13} className="flex-shrink-0 mt-0.5" style={{ color: PRIMARY }} />
+                <span>
+                  <strong className="font-medium" style={{ color: FOREGROUND }}>({b.tag})</strong> {b.text}
+                </span>
               </li>
             ))}
           </ul>
         </div>
-      </div>
+      )}
     </div>
   )
 }
 
 export function Resume() {
   return (
-    <div
-      className="rounded-md border border-black/[0.09] bg-white overflow-hidden font-serif"
-      style={{ boxShadow: "0 1px 2px rgba(0,0,0,0.04), 0 12px 32px -12px rgba(0,0,0,0.10)" }}
-    >
-      {/* Header */}
-      <div className="px-6 sm:px-10 pt-10 pb-8 border-b border-black/[0.06]">
-        <h3 className="text-2xl md:text-3xl font-light tracking-tight">Jieun Son</h3>
-        <p className="text-sm text-black/45 mt-2 leading-relaxed flex flex-wrap items-center gap-x-2">
-          <span>Seoul, Republic of Korea</span>
-          <span className="text-black/20">·</span>
-          <ContactLink href="mailto:jayeson.work@gmail.com">jayeson.work@gmail.com</ContactLink>
-          <span className="text-black/20">·</span>
-          <ContactLink href="https://www.linkedin.com/in/jaye-son/">LinkedIn Profile</ContactLink>
-        </p>
-      </div>
-
+    <div>
       {/* Experience */}
-      <div className="px-6 sm:px-10">
-        <div className="text-[11px] tracking-widest uppercase text-black/35 pt-8 pb-1">Experience</div>
-        {EXPERIENCE.map((item, i) => (
-          <ExperienceItem key={item.company} item={item} defaultOpen={i === 0} />
+      <SectionLabel>Experience</SectionLabel>
+      <div className="mt-5 border divide-y" style={{ borderColor: "rgba(0,108,180,0.14)" }}>
+        {EXPERIENCE.map((exp, i) => (
+          <ExperienceRow key={exp.org} exp={exp} defaultOpen={i === 0} />
         ))}
       </div>
 
       {/* Education */}
-      <div className="px-6 sm:px-10">
-        <div className="text-[11px] tracking-widest uppercase text-black/35 pt-8 pb-1 border-t border-black/[0.06] mt-2">
-          Education
-        </div>
-        <div className="divide-y divide-black/[0.06]">
+      <div className="mt-14">
+        <SectionLabel>Education</SectionLabel>
+        <div className="mt-5 border divide-y" style={{ borderColor: "rgba(0,108,180,0.14)" }}>
           {EDUCATION.map((ed) => (
-            <div key={ed.school} className="py-5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+            <div key={ed.school} className="grid md:grid-cols-[1fr_auto] gap-4 px-6 py-5 items-start hover:bg-[#EEF5FB]/40 transition-colors">
               <div>
-                <div className="text-[11px] tracking-widest uppercase text-black/35">{ed.location}</div>
-                <div className="text-base font-light mt-0.5">{ed.school}</div>
-                {ed.degree && <div className="text-sm text-black/45 mt-0.5">{ed.degree}</div>}
-                {ed.note && <div className="text-xs text-black/40 mt-1">{ed.note}</div>}
+                <a
+                  href={ORG_URLS[ed.school]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-semibold hover:underline underline-offset-2"
+                  style={{ color: PRIMARY, fontFamily: FONT_HEAD }}
+                >
+                  {ed.school}
+                </a>
+                <div className="text-sm mt-0.5" style={{ color: MUTED_FG }}>{ed.degree}</div>
+                {ed.note && <div className="text-xs mt-1.5" style={{ color: MUTED_FG, fontFamily: FONT_MONO }}>{ed.note}</div>}
               </div>
-              <div className="text-xs text-black/35 whitespace-nowrap">{ed.dates}</div>
+              <div className="text-right flex-shrink-0">
+                <div className="text-xs font-medium" style={{ color: PRIMARY, fontFamily: FONT_MONO }}>{ed.period}</div>
+                <div className="text-xs mt-0.5" style={{ color: MUTED_FG, fontFamily: FONT_MONO }}>{ed.location}</div>
+              </div>
             </div>
           ))}
         </div>
       </div>
 
       {/* Skills */}
-      <div className="px-6 sm:px-10 pb-10">
-        <div className="text-[11px] tracking-widest uppercase text-black/35 pt-8 pb-4 border-t border-black/[0.06] mt-2">
-          Skills
-        </div>
-        <div className="space-y-2 text-sm text-black/45 leading-relaxed">
-          <p>
-            <span className="text-black/70 font-medium">Languages:</span> Korean (Native), English (Fluent, Lived
-            in London, UK for 5+ Years)
-          </p>
-          <p>
-            <span className="text-black/70 font-medium">Skills:</span> Microsoft Office Suites (Word, Excel,
-            PowerPoint), Python, Matplotlib, UX/UI, AI Prompting
-          </p>
+      <div className="mt-14">
+        <SectionLabel>Skills</SectionLabel>
+        <div className="mt-5 grid md:grid-cols-2 gap-px border" style={{ borderColor: "rgba(0,108,180,0.14)", backgroundColor: "rgba(0,108,180,0.14)" }}>
+          {SKILLS_DATA.map((group) => (
+            <div key={group.cat} className="bg-white p-6">
+              <div className="text-[10px] tracking-[0.18em] uppercase font-semibold mb-3" style={{ color: PRIMARY, fontFamily: FONT_MONO }}>
+                {group.cat}
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {group.items.map((s) => (
+                  <span
+                    key={s}
+                    className="px-2.5 py-1 text-xs border bg-[#E3F0FA] hover:border-[#006CB4] hover:text-[#006CB4] transition-colors cursor-default"
+                    style={{ borderColor: "rgba(0,108,180,0.14)", color: FOREGROUND, fontFamily: FONT_MONO }}
+                  >
+                    {s}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </div>
