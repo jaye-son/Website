@@ -30,7 +30,7 @@ export function MobileNav() {
           className="flex items-center justify-between px-5 py-3 rounded-2xl border border-black/[0.06]"
           style={NAV_STYLE}
         >
-          <span className="text-xs tracking-[0.25em] text-black/70" style={{ fontFamily: '"Roboto", sans-serif' }}>Jieun Jaye Son</span>
+          <span className="text-base sm:text-lg tracking-[0.08em] text-black/85" style={{ fontFamily: '"Roboto", sans-serif', fontWeight: 800 }}>Jieun Jaye Son</span>
 
           {/* Desktop links */}
           <div className="hidden md:flex items-center gap-12" style={{ fontFamily: '"Roboto", sans-serif', fontWeight: 700 }}>
