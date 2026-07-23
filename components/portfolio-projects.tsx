@@ -12,20 +12,20 @@ const STEPS = [
 type Project = { id: number; name: string; stack: string; status: string; path: string }
 
 const IB_PROJECTS: Project[] = [
-  { id: 1, name: "DCF Valuation", stack: "Excel → VBA", status: "Building", path: "IB_Automation/01_DCF_Valuation" },
-  { id: 2, name: "Market Analysis", stack: "Excel → Python / Colab", status: "Building", path: "IB_Automation/02_Market_Analysis" },
-  { id: 3, name: "Financial Tracker", stack: "Excel → VBA", status: "Building", path: "IB_Automation/03_Financial_Tracker" },
-  { id: 4, name: "Meeting Brief", stack: "Manual → Python", status: "Building", path: "IB_Automation/04_Meeting_Brief" },
+  { id: 1, name: "DCF Valuation", stack: "VBA", status: "Building", path: "IB_Automation/01_DCF_Valuation" },
+  { id: 2, name: "Market Analysis", stack: "Python / Colab", status: "Building", path: "IB_Automation/02_Market_Analysis" },
+  { id: 3, name: "Financial Tracker", stack: "VBA", status: "Building", path: "IB_Automation/03_Financial_Tracker" },
+  { id: 4, name: "Meeting Brief", stack: "Python", status: "Building", path: "IB_Automation/04_Meeting_Brief" },
 ]
 
 const OPS_PROJECTS: Project[] = [
-  { id: 5, name: "Trade Reconciliation", stack: "Manual → Python", status: "Building", path: "Operations_Automation/05_Trade_Reconciliation" },
-  { id: 6, name: "Trade Confirmation Matching", stack: "Manual → Python", status: "Building", path: "Operations_Automation/06_Trade_Confirmation_Matching" },
-  { id: 7, name: "Position Reconciliation", stack: "Manual → Python", status: "Building", path: "Operations_Automation/07_Position_Reconciliation" },
-  { id: 8, name: "Corporate Actions Processing", stack: "Manual → Python", status: "Building", path: "Operations_Automation/08_Corporate_Actions" },
-  { id: 9, name: "P&L Attribution", stack: "Manual → Python", status: "Building", path: "Operations_Automation/09_PnL_Attribution" },
-  { id: 10, name: "Cash / Nostro Reconciliation", stack: "Manual → Python", status: "Building", path: "Operations_Automation/10_Cash_Nostro_Reconciliation" },
-  { id: 11, name: "Daily Report Generation", stack: "Manual → Python", status: "Building", path: "Operations_Automation/11_Daily_Report_Generation" },
+  { id: 5, name: "Trade Reconciliation", stack: "Python", status: "Building", path: "Operations_Automation/05_Trade_Reconciliation" },
+  { id: 6, name: "Trade Confirmation Matching", stack: "Python", status: "Building", path: "Operations_Automation/06_Trade_Confirmation_Matching" },
+  { id: 7, name: "Position Reconciliation", stack: "Python", status: "Building", path: "Operations_Automation/07_Position_Reconciliation" },
+  { id: 8, name: "Corporate Actions Processing", stack: "Python", status: "Building", path: "Operations_Automation/08_Corporate_Actions" },
+  { id: 9, name: "P&L Attribution", stack: "Python", status: "Building", path: "Operations_Automation/09_PnL_Attribution" },
+  { id: 10, name: "Cash / Nostro Reconciliation", stack: "Python", status: "Building", path: "Operations_Automation/10_Cash_Nostro_Reconciliation" },
+  { id: 11, name: "Daily Report Generation", stack: "Python", status: "Building", path: "Operations_Automation/11_Daily_Report_Generation" },
 ]
 
 function ProjectGroup({ title, folder, projects }: { title: string; folder: string; projects: Project[] }) {
