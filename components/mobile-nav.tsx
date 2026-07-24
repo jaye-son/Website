@@ -68,7 +68,7 @@ export function MobileNav() {
       <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="text-base tracking-tight font-bold"
+          className="text-base tracking-tight font-black"
           style={{ color: PRIMARY, fontFamily: FONT_HEAD }}
         >
           Jieun Son
