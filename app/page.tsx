@@ -1,7 +1,7 @@
 "use client"
 
 import type { ReactNode } from "react"
-import { MapPin, Mail, Linkedin, Github, ExternalLink } from "lucide-react"
+import { MapPin, Mail, Linkedin, Github, ExternalLink, Eye, Users, RefreshCw } from "lucide-react"
 import { MobileNav } from "@/components/mobile-nav"
 import { Resume } from "@/components/resume"
 import { PortfolioProjects } from "@/components/portfolio-projects"
@@ -41,6 +41,27 @@ function InfoChip({ icon, text, href }: { icon: ReactNode; text: string; href?: 
   }
   return <span className={cls} style={{ color: MUTED_FG }}>{inner}</span>
 }
+
+const PRINCIPLES = [
+  {
+    icon: <Eye size={17} />,
+    title: "Transparency",
+    desc: "Data analysis keeps financial data traceable",
+    image: "/images/focus-transparency.jpg",
+  },
+  {
+    icon: <RefreshCw size={17} />,
+    title: "Consistency",
+    desc: "The same input always produces the same output",
+    image: "/images/focus-consistency.jpg",
+  },
+  {
+    icon: <Users size={17} />,
+    title: "Collaboration",
+    desc: "Workflows are built to be understood by people who can't code",
+    image: "/images/focus-collaboration.jpg",
+  },
+]
 
 export default function AgenticPage() {
   return (
@@ -95,6 +116,28 @@ export default function AgenticPage() {
                   <strong style={{ color: FOREGROUND }}>deterministic Python</strong> — no generative inference in
                   the output path.
                 </p>
+              </div>
+            </div>
+
+            <div className="mt-10 pt-8 border-t" style={{ borderColor: "rgba(0,108,180,0.14)" }}>
+              <div className="text-[10px] tracking-[0.22em] uppercase font-semibold mb-5" style={{ color: PRIMARY, fontFamily: FONT_MONO }}>
+                What I Focus On
+              </div>
+              <div className="grid sm:grid-cols-3 gap-px border" style={{ borderColor: "rgba(0,108,180,0.14)", backgroundColor: "rgba(0,108,180,0.14)" }}>
+                {PRINCIPLES.map((p) => (
+                  <div key={p.title} className="group relative bg-white p-5 overflow-hidden">
+                    <div className="absolute top-0 right-0 h-full w-20 sm:w-24 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                      <img src={p.image} alt="" className="max-w-full max-h-full object-contain" />
+                    </div>
+                    <div className="relative z-10 pr-2">
+                      <span style={{ color: PRIMARY }}>{p.icon}</span>
+                      <div className="text-sm font-semibold mt-3 mb-1.5" style={{ color: FOREGROUND, fontFamily: FONT_HEAD }}>
+                        {p.title}
+                      </div>
+                      <p className="text-xs leading-relaxed" style={{ color: MUTED_FG }}>{p.desc}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
 
