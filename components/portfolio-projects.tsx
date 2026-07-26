@@ -81,8 +81,8 @@ export function PortfolioProjects() {
   return (
     <div>
       <p className="text-sm mt-1 mb-10 max-w-2xl" style={{ color: MUTED_FG }}>
-        I automate financial data with 0% hallucination. Each project replicates a real workflow I performed — built
-        from scratch, recorded, and open-sourced on GitHub.
+        Each project replicates a real workflow I performed — built from scratch, recorded, and open-sourced on
+        GitHub. I update every day.
       </p>
 
       <SectionLabel>How every project is built</SectionLabel>

@@ -125,16 +125,16 @@ export default function AgenticPage() {
               </div>
               <div className="grid sm:grid-cols-3 gap-px border" style={{ borderColor: "rgba(0,108,180,0.14)", backgroundColor: "rgba(0,108,180,0.14)" }}>
                 {PRINCIPLES.map((p) => (
-                  <div key={p.title} className="group relative bg-white p-5 overflow-hidden">
-                    <div className="absolute top-0 right-0 h-full w-20 sm:w-24 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-                      <img src={p.image} alt="" className="max-w-full max-h-full object-contain" />
-                    </div>
-                    <div className="relative z-10 pr-2">
+                  <div key={p.title} className="relative bg-white flex items-stretch overflow-hidden">
+                    <div className="w-1/2 p-5">
                       <span style={{ color: PRIMARY }}>{p.icon}</span>
                       <div className="text-sm font-semibold mt-3 mb-1.5" style={{ color: FOREGROUND, fontFamily: FONT_HEAD }}>
                         {p.title}
                       </div>
                       <p className="text-xs leading-relaxed" style={{ color: MUTED_FG }}>{p.desc}</p>
+                    </div>
+                    <div className="w-1/2 relative overflow-hidden">
+                      <img src={p.image} alt="" className="absolute inset-0 w-full h-full object-cover" />
                     </div>
                   </div>
                 ))}
