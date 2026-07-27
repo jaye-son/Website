@@ -7,22 +7,7 @@ import { Resume } from "@/components/resume"
 import { PortfolioProjects } from "@/components/portfolio-projects"
 import { DailyLog } from "@/components/daily-log"
 import { SectionHeading, SectionLabel } from "@/components/section-label"
-import { PRIMARY, FOREGROUND, MUTED_FG, FONT_HEAD, FONT_MONO, GITHUB_URL, LINKEDIN_URL, ORG_URLS, PANEL_BG } from "@/components/theme"
-
-function OrgLink({ name }: { name: string }) {
-  const href = ORG_URLS[name]
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="font-semibold hover:underline underline-offset-2"
-      style={{ color: PRIMARY }}
-    >
-      {name}
-    </a>
-  )
-}
+import { PRIMARY, FOREGROUND, MUTED_FG, FONT_HEAD, FONT_MONO, GITHUB_URL, LINKEDIN_URL, PANEL_BG } from "@/components/theme"
 
 function InfoChip({ icon, text, href }: { icon: ReactNode; text: string; href?: string }) {
   const cls = "flex items-center gap-1.5 text-xs transition-colors hover:text-[#006CB4]"
@@ -47,19 +32,16 @@ const PRINCIPLES = [
     icon: <Eye size={17} />,
     title: "Transparency",
     desc: "Data analysis keeps financial data traceable",
-    image: "/images/focus-transparency.jpg",
   },
   {
     icon: <RefreshCw size={17} />,
     title: "Consistency",
     desc: "The same input always produces the same output",
-    image: "/images/focus-consistency.jpg",
   },
   {
     icon: <Users size={17} />,
     title: "Collaboration",
     desc: "Workflows are built to be understood by people who can't code",
-    image: "/images/focus-collaboration.jpg",
   },
 ]
 
@@ -85,59 +67,46 @@ export default function AgenticPage() {
             <h2 className="text-4xl md:text-5xl font-light leading-tight tracking-tight" style={{ fontFamily: FONT_HEAD, color: PRIMARY }}>
               without Hallucination.
             </h2>
+
+            <div className="mt-10">
+              <div className="text-[10px] tracking-[0.22em] uppercase font-semibold mb-5" style={{ color: PRIMARY, fontFamily: FONT_MONO }}>
+                What I Focus On
+              </div>
+              <div className="grid sm:grid-cols-3 gap-px border" style={{ borderColor: "rgba(0,108,180,0.14)", backgroundColor: "rgba(0,108,180,0.14)" }}>
+                {PRINCIPLES.map((p) => (
+                  <div key={p.title} className="bg-white p-5">
+                    <span style={{ color: PRIMARY }}>{p.icon}</span>
+                    <div className="text-sm font-semibold mt-3 mb-1.5" style={{ color: FOREGROUND, fontFamily: FONT_HEAD }}>
+                      {p.title}
+                    </div>
+                    <p className="text-xs leading-relaxed" style={{ color: MUTED_FG }}>{p.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
 
         {/* About panel */}
         <div style={{ backgroundColor: PANEL_BG }}>
           <div className="max-w-5xl mx-auto px-6 py-14 sm:py-16">
-            <div className="flex flex-col sm:flex-row gap-8">
+            <div className="flex flex-col sm:flex-row gap-8 items-center sm:items-start">
               <img
                 src="/images/profile.jpg"
                 alt="Jieun Son"
                 className="w-36 h-36 sm:w-40 sm:h-40 rounded-xl object-cover ring-4 ring-white shrink-0"
                 style={{ boxShadow: "0 8px 24px rgba(10,37,64,0.18)" }}
               />
-              <div className="flex flex-col justify-center space-y-3 max-w-2xl">
-                <p className="text-sm leading-relaxed" style={{ color: MUTED_FG }}>
-                  I hold a dual degree in <strong style={{ color: FOREGROUND }}>Software Engineering</strong> and{" "}
-                  <strong style={{ color: FOREGROUND }}>Economics</strong>, and have worked across boutique
-                  investment banking, government data research, and financial automation.
+              <div className="flex flex-col justify-center">
+                <h3 className="text-2xl md:text-3xl font-semibold leading-tight tracking-tight mb-1" style={{ fontFamily: FONT_HEAD, color: FOREGROUND }}>
+                  I&apos;m Jieun Son.
+                </h3>
+                <h4 className="text-2xl md:text-3xl font-light leading-tight tracking-tight" style={{ fontFamily: FONT_HEAD, color: PRIMARY }}>
+                  Automating data with Python since 2020.
+                </h4>
+                <p className="text-sm mt-3" style={{ color: MUTED_FG }}>
+                  Now focused on financial automation.
                 </p>
-                <p className="text-sm leading-relaxed" style={{ color: MUTED_FG }}>
-                  At <OrgLink name="Lightwood Partners" /> I built M&amp;A pitchbooks and automated company profiling
-                  via web scraping and Excel VBA. At <OrgLink name="KIER" /> I built an NLP pipeline that achieved{" "}
-                  <strong style={{ color: FOREGROUND }}>0% hallucination rate</strong> vs. LLM approaches on academic
-                  trend analysis.
-                </p>
-                <p className="text-sm leading-relaxed" style={{ color: MUTED_FG }}>
-                  Since 2021 I have been building personal finance trackers — daily monitoring of VIX, FX rates, ETF
-                  NAV discounts, and DCF models. Every workflow I have touched manually, I am now automating with{" "}
-                  <strong style={{ color: FOREGROUND }}>deterministic Python</strong> — no generative inference in
-                  the output path.
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-10 pt-8 border-t" style={{ borderColor: "rgba(0,108,180,0.14)" }}>
-              <div className="text-[10px] tracking-[0.22em] uppercase font-semibold mb-5" style={{ color: PRIMARY, fontFamily: FONT_MONO }}>
-                What I Focus On
-              </div>
-              <div className="grid sm:grid-cols-3 gap-px border" style={{ borderColor: "rgba(0,108,180,0.14)", backgroundColor: "rgba(0,108,180,0.14)" }}>
-                {PRINCIPLES.map((p) => (
-                  <div key={p.title} className="relative bg-white flex items-stretch overflow-hidden">
-                    <div className="w-1/2 p-5">
-                      <span style={{ color: PRIMARY }}>{p.icon}</span>
-                      <div className="text-sm font-semibold mt-3 mb-1.5" style={{ color: FOREGROUND, fontFamily: FONT_HEAD }}>
-                        {p.title}
-                      </div>
-                      <p className="text-xs leading-relaxed" style={{ color: MUTED_FG }}>{p.desc}</p>
-                    </div>
-                    <div className="w-1/2 relative overflow-hidden">
-                      <img src={p.image} alt="" className="absolute inset-0 w-full h-full object-cover" />
-                    </div>
-                  </div>
-                ))}
               </div>
             </div>
 
