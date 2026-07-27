@@ -1,6 +1,6 @@
 "use client"
 
-import type { ReactNode } from "react"
+import { useState, type ReactNode } from "react"
 import { MapPin, Mail, Linkedin, Github, ExternalLink, Eye, Users, RefreshCw } from "lucide-react"
 import { MobileNav } from "@/components/mobile-nav"
 import { Resume } from "@/components/resume"
@@ -46,13 +46,14 @@ const PRINCIPLES = [
 ]
 
 export default function AgenticPage() {
+  const [active, setActive] = useState("about")
+
   return (
     <div className="min-h-screen bg-white" style={{ color: FOREGROUND, fontFamily: "var(--font-inter), sans-serif" }}>
-      <MobileNav />
+      <MobileNav active={active} onNavigate={setActive} />
 
-      {/* ── About Me ── */}
+      {active === "about" && (
       <section id="about">
-        {/* Hero band */}
         <div className="pt-28">
           <div className="max-w-5xl mx-auto px-6 pb-14 sm:pb-16">
             <div className="flex items-center gap-2.5 mb-4">
@@ -67,27 +68,9 @@ export default function AgenticPage() {
             <h2 className="text-4xl md:text-5xl font-light leading-tight tracking-tight" style={{ fontFamily: FONT_HEAD, color: PRIMARY }}>
               without Hallucination.
             </h2>
-
-            <div className="mt-10">
-              <div className="text-[10px] tracking-[0.22em] uppercase font-semibold mb-5" style={{ color: PRIMARY, fontFamily: FONT_MONO }}>
-                What I Focus On
-              </div>
-              <div className="grid sm:grid-cols-3 gap-px border" style={{ borderColor: "rgba(0,108,180,0.14)", backgroundColor: "rgba(0,108,180,0.14)" }}>
-                {PRINCIPLES.map((p) => (
-                  <div key={p.title} className="bg-white p-5">
-                    <span style={{ color: PRIMARY }}>{p.icon}</span>
-                    <div className="text-sm font-semibold mt-3 mb-1.5" style={{ color: FOREGROUND, fontFamily: FONT_HEAD }}>
-                      {p.title}
-                    </div>
-                    <p className="text-xs leading-relaxed" style={{ color: MUTED_FG }}>{p.desc}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
 
-        {/* About panel */}
         <div style={{ backgroundColor: PANEL_BG }}>
           <div className="max-w-5xl mx-auto px-6 py-14 sm:py-16">
             <div className="flex flex-col sm:flex-row gap-8 items-center sm:items-start">
@@ -104,8 +87,15 @@ export default function AgenticPage() {
                 <h4 className="text-2xl md:text-3xl font-light leading-tight tracking-tight" style={{ fontFamily: FONT_HEAD, color: PRIMARY }}>
                   Automating data with Python since 2020.
                 </h4>
-                <p className="text-sm mt-3" style={{ color: MUTED_FG }}>
+                <p className="text-sm mt-3 flex items-center gap-2" style={{ color: MUTED_FG }}>
                   Now focused on financial automation.
+                  <button
+                    onClick={() => { setActive("resume"); window.scrollTo({ top: 0, behavior: "smooth" }) }}
+                    className="inline-flex items-center gap-1 text-xs font-semibold hover:underline underline-offset-2"
+                    style={{ color: PRIMARY }}
+                  >
+                    <span aria-hidden>↗</span> Resume
+                  </button>
                 </p>
               </div>
             </div>
@@ -118,45 +108,53 @@ export default function AgenticPage() {
             </div>
           </div>
         </div>
+
+        <div className="max-w-5xl mx-auto px-6 py-14 sm:py-16">
+          <div className="text-[10px] tracking-[0.22em] uppercase font-semibold mb-5" style={{ color: PRIMARY, fontFamily: FONT_MONO }}>
+            What I Focus On
+          </div>
+          <div className="grid sm:grid-cols-3 gap-px border" style={{ borderColor: "rgba(0,108,180,0.14)", backgroundColor: "rgba(0,108,180,0.14)" }}>
+            {PRINCIPLES.map((p) => (
+              <div key={p.title} className="bg-white p-5">
+                <span style={{ color: PRIMARY }}>{p.icon}</span>
+                <div className="text-sm font-semibold mt-3 mb-1.5" style={{ color: FOREGROUND, fontFamily: FONT_HEAD }}>
+                  {p.title}
+                </div>
+                <p className="text-xs leading-relaxed" style={{ color: MUTED_FG }}>{p.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
+      )}
 
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="h-px" style={{ backgroundColor: "rgba(0,108,180,0.14)" }} />
-      </div>
-
-      {/* ── Resume ── */}
-      <section id="resume" className="py-20 max-w-5xl mx-auto px-6">
+      {active === "resume" && (
+      <section id="resume" className="pt-28 pb-20 max-w-5xl mx-auto px-6">
         <SectionHeading>Resume</SectionHeading>
         <div className="mt-10">
           <Resume />
         </div>
       </section>
+      )}
 
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="h-px" style={{ backgroundColor: "rgba(0,108,180,0.14)" }} />
-      </div>
-
-      {/* ── Portfolio ── */}
-      <section id="portfolio" className="py-20 max-w-5xl mx-auto px-6">
+      {active === "portfolio" && (
+      <section id="portfolio" className="pt-28 pb-20 max-w-5xl mx-auto px-6">
         <SectionHeading>Portfolio</SectionHeading>
         <div className="mt-1">
           <PortfolioProjects />
         </div>
       </section>
+      )}
 
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="h-px" style={{ backgroundColor: "rgba(0,108,180,0.14)" }} />
-      </div>
-
-      {/* ── Blog ── */}
-      <section id="blog" className="py-20 max-w-5xl mx-auto px-6">
+      {active === "blog" && (
+      <section id="blog" className="pt-28 pb-20 max-w-5xl mx-auto px-6">
         <div className="flex items-start justify-between gap-4 flex-wrap mb-8">
           <SectionHeading>Daily Log</SectionHeading>
         </div>
         <DailyLog />
       </section>
+      )}
 
-      {/* ── Contact ── */}
       <section id="contact" className="py-20" style={{ backgroundColor: FOREGROUND }}>
         <div className="max-w-5xl mx-auto px-6 grid md:grid-cols-[2fr_1fr] gap-12 items-start">
           <div>

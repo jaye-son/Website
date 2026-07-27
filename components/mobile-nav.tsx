@@ -8,7 +8,6 @@ const NAV_ITEMS = [
   { label: "Resume",    id: "resume" },
   { label: "Portfolio", id: "portfolio" },
   { label: "Blog",      id: "blog" },
-  { label: "Contact",   id: "contact" },
 ]
 
 function GitHubIcon({ size = 13 }: { size?: number }) {
@@ -27,10 +26,9 @@ function DownloadIcon() {
   )
 }
 
-export function MobileNav() {
+export function MobileNav({ active, onNavigate }: { active: string; onNavigate: (id: string) => void }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [activeSection, setActiveSection] = useState("about")
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 56)
@@ -38,23 +36,10 @@ export function MobileNav() {
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) setActiveSection(e.target.id) })
-      },
-      { rootMargin: "-38% 0px -55% 0px" },
-    )
-    NAV_ITEMS.forEach(({ id }) => {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
-    })
-    return () => observer.disconnect()
-  }, [])
-
   const close = () => setOpen(false)
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
+  const goTo = (id: string) => {
+    onNavigate(id)
+    window.scrollTo({ top: 0, behavior: "smooth" })
     close()
   }
 
@@ -67,7 +52,7 @@ export function MobileNav() {
     >
       <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
         <button
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={() => goTo("about")}
           className="text-base tracking-tight font-black"
           style={{ color: PRIMARY, fontFamily: FONT_HEAD }}
         >
@@ -78,12 +63,12 @@ export function MobileNav() {
           {NAV_ITEMS.map(({ label, id }) => (
             <button
               key={id}
-              onClick={() => scrollTo(id)}
+              onClick={() => goTo(id)}
               className="text-xs tracking-[0.1em] uppercase font-medium transition-colors duration-150 pb-0.5"
               style={{
                 fontFamily: FONT_MONO,
-                color: activeSection === id ? PRIMARY : "#4A6B82",
-                borderBottom: activeSection === id ? `1px solid ${PRIMARY}` : "1px solid transparent",
+                color: active === id ? PRIMARY : "#4A6B82",
+                borderBottom: active === id ? `1px solid ${PRIMARY}` : "1px solid transparent",
               }}
             >
               {label}
@@ -133,9 +118,9 @@ export function MobileNav() {
           {NAV_ITEMS.map(({ label, id }) => (
             <button
               key={id}
-              onClick={() => scrollTo(id)}
+              onClick={() => goTo(id)}
               className="text-left px-2 py-3 text-sm transition-colors tracking-wide"
-              style={{ color: activeSection === id ? PRIMARY : "#4A6B82" }}
+              style={{ color: active === id ? PRIMARY : "#4A6B82" }}
             >
               {label}
             </button>
