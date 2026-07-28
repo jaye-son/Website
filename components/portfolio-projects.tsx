@@ -92,10 +92,7 @@ export function PortfolioProjects() {
         <p className="leading-relaxed" style={{ color: MUTED_FG }}>
           <strong style={{ color: FOREGROUND }}>Note on Dummy Data —</strong> The proprietary financial data from my
           past roles at Lightwood Partners and KIER cannot be shared. Every project therefore starts with{" "}
-          <strong style={{ color: FOREGROUND }}>dummy data I build from scratch</strong> — realistic synthetic
-          datasets that replicate the structure and edge cases of real workflows, without any actual client or
-          company information. This is Step 01. Steps 02–04 are then recorded and verified against that dummy
-          baseline.
+          <strong style={{ color: FOREGROUND }}>dummy data I build from scratch</strong>.
         </p>
       </div>
 

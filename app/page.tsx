@@ -31,17 +31,17 @@ const PRINCIPLES = [
   {
     icon: <Eye size={17} />,
     title: "Transparency",
-    desc: "Data analysis keeps financial data traceable",
+    desc: "No more blackbox automation",
   },
   {
     icon: <RefreshCw size={17} />,
     title: "Consistency",
-    desc: "The same input always produces the same output",
+    desc: "Same output, every time",
   },
   {
     icon: <Users size={17} />,
     title: "Collaboration",
-    desc: "Workflows are built to be understood by people who can't code",
+    desc: "Seamless workflows",
   },
 ]
 
