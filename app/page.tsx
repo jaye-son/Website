@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, type ReactNode } from "react"
-import { MapPin, Mail, Linkedin, Github, ExternalLink, Eye, Users, RefreshCw } from "lucide-react"
+import { MapPin, Mail, Linkedin, Github, ExternalLink } from "lucide-react"
 import { MobileNav } from "@/components/mobile-nav"
 import { Resume } from "@/components/resume"
 import { PortfolioProjects } from "@/components/portfolio-projects"
@@ -26,24 +26,6 @@ function InfoChip({ icon, text, href }: { icon: ReactNode; text: string; href?: 
   }
   return <span className={cls} style={{ color: MUTED_FG }}>{inner}</span>
 }
-
-const PRINCIPLES = [
-  {
-    icon: <Eye size={17} />,
-    title: "Transparency",
-    desc: "No more blackbox automation",
-  },
-  {
-    icon: <RefreshCw size={17} />,
-    title: "Consistency",
-    desc: "Same output, every time",
-  },
-  {
-    icon: <Users size={17} />,
-    title: "Collaboration",
-    desc: "Seamless workflows",
-  },
-]
 
 export default function AgenticPage() {
   const [active, setActive] = useState("about")
@@ -87,16 +69,16 @@ export default function AgenticPage() {
                 <h4 className="text-2xl md:text-3xl font-light leading-tight tracking-tight" style={{ fontFamily: FONT_HEAD, color: PRIMARY }}>
                   Automating data with Python since 2020.
                 </h4>
-                <p className="text-sm mt-3 flex items-center gap-2" style={{ color: MUTED_FG }}>
+                <p className="text-sm mt-3" style={{ color: MUTED_FG }}>
                   Now focused on financial automation.
-                  <button
-                    onClick={() => { setActive("resume"); window.scrollTo({ top: 0, behavior: "smooth" }) }}
-                    className="inline-flex items-center gap-1 text-xs font-semibold hover:underline underline-offset-2"
-                    style={{ color: PRIMARY }}
-                  >
-                    <span aria-hidden>↗</span> Resume
-                  </button>
                 </p>
+                <button
+                  onClick={() => { setActive("resume"); window.scrollTo({ top: 0, behavior: "smooth" }) }}
+                  className="mt-5 inline-flex items-center gap-2 w-fit text-sm font-semibold text-white px-5 py-2.5 hover:brightness-110 transition-all"
+                  style={{ backgroundColor: PRIMARY, fontFamily: FONT_MONO }}
+                >
+                  <span aria-hidden>↗</span> Resume
+                </button>
               </div>
             </div>
 
@@ -106,23 +88,6 @@ export default function AgenticPage() {
               <InfoChip icon={<Linkedin size={11} />} text="LinkedIn" href={LINKEDIN_URL} />
               <InfoChip icon={<Github size={11} />} text="GitHub" href={GITHUB_URL} />
             </div>
-          </div>
-        </div>
-
-        <div className="max-w-5xl mx-auto px-6 py-14 sm:py-16">
-          <div className="text-[10px] tracking-[0.22em] uppercase font-semibold mb-5" style={{ color: PRIMARY, fontFamily: FONT_MONO }}>
-            What I Focus On
-          </div>
-          <div className="grid sm:grid-cols-3 gap-px border" style={{ borderColor: "rgba(0,108,180,0.14)", backgroundColor: "rgba(0,108,180,0.14)" }}>
-            {PRINCIPLES.map((p) => (
-              <div key={p.title} className="bg-white p-5">
-                <span style={{ color: PRIMARY }}>{p.icon}</span>
-                <div className="text-sm font-semibold mt-3 mb-1.5" style={{ color: FOREGROUND, fontFamily: FONT_HEAD }}>
-                  {p.title}
-                </div>
-                <p className="text-xs leading-relaxed" style={{ color: MUTED_FG }}>{p.desc}</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>

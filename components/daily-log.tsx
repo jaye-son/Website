@@ -1,18 +1,15 @@
 import { BookOpen, ArrowRight, Github, Tag, ExternalLink } from "lucide-react"
 import { PRIMARY, FOREGROUND, MUTED_FG, ACCENT, FONT_MONO, REPO_URL } from "@/components/theme"
 
-const BLOG_POSTS = [
-  { date: "2025-07-20", title: "VIX term structure inversion — what it means for vol sellers", tags: ["Markets", "VIX"] },
-  { date: "2025-07-19", title: "Automating DCF inputs from Bloomberg with openpyxl", tags: ["Python", "DCF"] },
-  { date: "2025-07-18", title: "Trade reconciliation: common break types and how to classify them", tags: ["Operations", "Recon"] },
-  { date: "2025-07-17", title: "Why I don't use LLMs in the output path — a note on hallucination risk", tags: ["AI", "Method"] },
-  { date: "2025-07-16", title: "ETF NAV discounts: building a live tracker in Python", tags: ["Python", "ETF"] },
-  { date: "2025-07-15", title: "Position reconciliation logic in 50 lines of Pandas", tags: ["Python", "Ops"] },
-]
+const BLOG_POSTS: { date: string; title: string; tags: string[] }[] = []
 
 export function DailyLog() {
   return (
     <div>
+      <p className="text-sm mt-1 mb-6 max-w-2xl" style={{ color: MUTED_FG }}>
+        What I worked on, what I&apos;d do differently.
+      </p>
+
       <div className="flex items-start justify-end mb-6">
         <a
           href={REPO_URL}
@@ -45,6 +42,11 @@ export function DailyLog() {
       </div>
 
       <div className="border divide-y" style={{ borderColor: "rgba(0,108,180,0.14)" }}>
+        {BLOG_POSTS.length === 0 && (
+          <div className="px-6 py-10 text-center text-sm" style={{ color: MUTED_FG }}>
+            No entries yet.
+          </div>
+        )}
         {BLOG_POSTS.map((post) => (
           <a
             key={post.date}

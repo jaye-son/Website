@@ -1,31 +1,31 @@
-import { AlertCircle, ArrowRight, Github, ExternalLink } from "lucide-react"
-import { SectionLabel } from "@/components/section-label"
+import { Github, ExternalLink, Eye, RefreshCw, Users } from "lucide-react"
 import { PRIMARY, FOREGROUND, MUTED_FG, ACCENT, FONT_HEAD, FONT_MONO, repoPath } from "@/components/theme"
-
-const STEPS = [
-  { num: "01", label: "Dummy Data", desc: "Realistic synthetic datasets built from scratch — modeled after actual workflows I performed at Lightwood Partners and KIER, but reconstructed without any proprietary data." },
-  { num: "02", label: "Manual", desc: "Doing the work by hand in Excel, fully recorded. This becomes the auditable ground truth every automated version is verified against." },
-  { num: "03", label: "Automation", desc: "Replicating the manual workflow in VBA or Python, step by step, recorded. Every decision and edge case is documented." },
-  { num: "04", label: "Module", desc: "Packaged, reusable, and deployable. Runs deterministically — no LLM in the output path, so the result is always the same for the same input." },
-]
 
 type Project = { id: number; name: string; stack: string; status: string; path: string }
 
-const IB_PROJECTS: Project[] = [
-  { id: 1, name: "DCF Valuation", stack: "VBA", status: "Building", path: "IB_Automation/01_DCF_Valuation" },
-  { id: 2, name: "Market Analysis", stack: "Python / Colab", status: "Building", path: "IB_Automation/02_Market_Analysis" },
-  { id: 3, name: "Financial Tracker", stack: "VBA", status: "Building", path: "IB_Automation/03_Financial_Tracker" },
-  { id: 4, name: "Meeting Brief", stack: "Python", status: "Building", path: "IB_Automation/04_Meeting_Brief" },
+const PRINCIPLES = [
+  {
+    icon: <Eye size={17} />,
+    title: "Transparency",
+    desc: "More coding, less AI black box",
+  },
+  {
+    icon: <RefreshCw size={17} />,
+    title: "Consistency",
+    desc: "Same output, every time",
+  },
+  {
+    icon: <Users size={17} />,
+    title: "Collaboration",
+    desc: "Abides by the company work policies",
+  },
 ]
 
-const OPS_PROJECTS: Project[] = [
-  { id: 5, name: "Trade Reconciliation", stack: "Python", status: "Building", path: "Operations_Automation/05_Trade_Reconciliation" },
-  { id: 6, name: "Trade Confirmation Matching", stack: "Python", status: "Building", path: "Operations_Automation/06_Trade_Confirmation_Matching" },
-  { id: 7, name: "Position Reconciliation", stack: "Python", status: "Building", path: "Operations_Automation/07_Position_Reconciliation" },
-  { id: 8, name: "Corporate Actions Processing", stack: "Python", status: "Building", path: "Operations_Automation/08_Corporate_Actions" },
-  { id: 9, name: "P&L Attribution", stack: "Python", status: "Building", path: "Operations_Automation/09_PnL_Attribution" },
-  { id: 10, name: "Cash / Nostro Reconciliation", stack: "Python", status: "Building", path: "Operations_Automation/10_Cash_Nostro_Reconciliation" },
-  { id: 11, name: "Daily Report Generation", stack: "Python", status: "Building", path: "Operations_Automation/11_Daily_Report_Generation" },
+const PROJECTS: Project[] = [
+  { id: 1, name: "DCF VBA Automation", stack: "VBA", status: "Building", path: "IB_Automation/01_DCF_Valuation" },
+  { id: 2, name: "Market Analysis Automation", stack: "Python / Colab", status: "Building", path: "IB_Automation/02_Market_Analysis" },
+  { id: 3, name: "Meeting Brief Automation", stack: "Python", status: "Building", path: "IB_Automation/04_Meeting_Brief" },
+  { id: 4, name: "Operations Automation", stack: "Python", status: "Data Building", path: "Operations_Automation" },
 ]
 
 function ProjectGroup({ title, folder, projects }: { title: string; folder: string; projects: Project[] }) {
@@ -80,45 +80,27 @@ function ProjectGroup({ title, folder, projects }: { title: string; folder: stri
 export function PortfolioProjects() {
   return (
     <div>
-      <p className="text-sm mt-1 mb-10 max-w-2xl" style={{ color: MUTED_FG }}>
-        Each project replicates a real workflow I performed — built from scratch, recorded, and open-sourced on
-        GitHub. I update every day.
+      <p className="text-sm mt-1 mb-6 max-w-2xl" style={{ color: MUTED_FG }}>
+        Each project replicates a real workflow I performed - using dummy data.
       </p>
 
-      <SectionLabel>How every project is built</SectionLabel>
-
-      <div className="mt-4 mb-6 flex gap-3 px-4 py-3.5 bg-[#E3F0FA] border text-sm" style={{ borderColor: "rgba(0,108,180,0.2)" }}>
-        <AlertCircle size={15} className="flex-shrink-0 mt-0.5" style={{ color: PRIMARY }} />
-        <p className="leading-relaxed" style={{ color: MUTED_FG }}>
-          <strong style={{ color: FOREGROUND }}>Note on Dummy Data —</strong> The proprietary financial data from my
-          past roles at Lightwood Partners and KIER cannot be shared. Every project therefore starts with{" "}
-          <strong style={{ color: FOREGROUND }}>dummy data I build from scratch</strong>.
-        </p>
+      <div className="text-[10px] tracking-[0.22em] uppercase font-semibold mb-3" style={{ color: PRIMARY, fontFamily: FONT_MONO }}>
+        What I Focus On
       </div>
-
-      <div className="grid md:grid-cols-4 gap-px border" style={{ borderColor: "rgba(0,108,180,0.14)", backgroundColor: "rgba(0,108,180,0.14)" }}>
-        {STEPS.map((step, i) => (
-          <div key={step.num} className="bg-white p-6 relative">
-            <div className="text-3xl font-light mb-3 leading-none" style={{ color: "rgba(0,108,180,0.2)", fontFamily: FONT_HEAD }}>
-              {step.num}
-            </div>
-            <div className="text-sm font-semibold mb-2" style={{ color: FOREGROUND, fontFamily: FONT_HEAD }}>{step.label}</div>
-            <p className="text-xs leading-relaxed" style={{ color: MUTED_FG }}>{step.desc}</p>
-            {i < STEPS.length - 1 && (
-              <div
-                className="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-6 h-6 items-center justify-center rounded-full text-white"
-                style={{ backgroundColor: PRIMARY }}
-              >
-                <ArrowRight size={10} />
-              </div>
-            )}
+      <div className="mb-10 border divide-y" style={{ borderColor: "rgba(0,108,180,0.14)" }}>
+        {PRINCIPLES.map((p) => (
+          <div key={p.title} className="flex items-center gap-3 px-4 py-2.5 flex-wrap">
+            <span className="flex-shrink-0" style={{ color: PRIMARY }}>{p.icon}</span>
+            <span className="text-sm font-semibold flex-shrink-0" style={{ color: FOREGROUND, fontFamily: FONT_HEAD }}>
+              {p.title}
+            </span>
+            <span className="text-xs" style={{ color: MUTED_FG }}>{p.desc}</span>
           </div>
         ))}
       </div>
 
-      <div className="mt-12 space-y-10">
-        <ProjectGroup title="IB Automation PJT" folder="IB_Automation" projects={IB_PROJECTS} />
-        <ProjectGroup title="Operations Automation PJT" folder="Operations_Automation" projects={OPS_PROJECTS} />
+      <div className="space-y-10">
+        <ProjectGroup title="Finance Automation PJT" folder="" projects={PROJECTS} />
       </div>
     </div>
   )
