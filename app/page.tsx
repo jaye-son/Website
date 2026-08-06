@@ -165,13 +165,13 @@ export default function AgenticPage() {
               </span>
             </div>
             <h2 className="text-3xl md:text-4xl font-semibold leading-tight mb-4 text-white" style={{ fontFamily: FONT_HEAD }}>
-              IB Operations &amp; Financial
+              Financial
               <br />
               <span className="font-light text-white/60">Automation roles.</span>
             </h2>
             <p className="text-sm text-white/60 leading-relaxed max-w-md">
-              Looking for roles in IB Operations, financial automation, or data engineering within financial
-              services — where domain knowledge and Python skills combine to eliminate manual processes.
+              Looking for roles in financial automation, or data engineering within financial
+              services — where financial knowledge and Python skills combine to eliminate manual processes.
             </p>
           </div>
 

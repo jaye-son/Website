@@ -90,7 +90,7 @@ export function MobileNav({ active, onNavigate }: { active: string; onNavigate: 
 
           <a
             href="/resume.pdf"
-            download
+            download="Jieun_Son_Resume.pdf"
             className="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-white px-3.5 py-2 hover:brightness-110 transition-all"
             style={{ backgroundColor: PRIMARY, fontFamily: FONT_MONO }}
           >
@@ -138,7 +138,7 @@ export function MobileNav({ active, onNavigate }: { active: string; onNavigate: 
           </a>
           <a
             href="/resume.pdf"
-            download
+            download="Jieun_Son_Resume.pdf"
             onClick={close}
             className="mt-2 mb-2 inline-flex items-center justify-center gap-1.5 text-xs font-semibold tracking-widest uppercase text-white px-4 py-2.5"
             style={{ backgroundColor: PRIMARY, fontFamily: FONT_MONO }}
