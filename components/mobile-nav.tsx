@@ -6,8 +6,7 @@ import { PRIMARY, FONT_MONO, FONT_HEAD, GITHUB_URL } from "@/components/theme"
 const NAV_ITEMS = [
   { label: "About Me",  id: "about" },
   { label: "Resume",    id: "resume" },
-  { label: "Portfolio", id: "portfolio" },
-  { label: "Blog",      id: "blog" },
+  { label: "Portfolio (Sample CIM)", id: "portfolio" },
 ]
 
 function GitHubIcon({ size = 13 }: { size?: number }) {
