@@ -4,8 +4,7 @@ import { useState, type ReactNode } from "react"
 import { MapPin, Mail, Linkedin, Github, ExternalLink } from "lucide-react"
 import { MobileNav } from "@/components/mobile-nav"
 import { Resume } from "@/components/resume"
-import { PortfolioProjects } from "@/components/portfolio-projects"
-import { DailyLog } from "@/components/daily-log"
+import { PortfolioPdf } from "@/components/portfolio-pdf"
 import { SectionHeading, SectionLabel } from "@/components/section-label"
 import { PRIMARY, FOREGROUND, MUTED_FG, FONT_HEAD, FONT_MONO, GITHUB_URL, LINKEDIN_URL, PANEL_BG } from "@/components/theme"
 
@@ -41,7 +40,7 @@ export default function AgenticPage() {
             <div className="flex items-center gap-2.5 mb-4">
               <div className="h-px w-5" style={{ backgroundColor: PRIMARY }} />
               <span className="text-[10px] tracking-[0.22em] uppercase font-semibold" style={{ color: PRIMARY, fontFamily: FONT_MONO }}>
-                Financial Automation · IB Operations
+                Investment Banking · Financial Automation
               </span>
             </div>
             <h1 className="text-4xl md:text-5xl font-semibold leading-tight mb-1 tracking-tight" style={{ fontFamily: FONT_HEAD, color: FOREGROUND }}>
@@ -104,19 +103,10 @@ export default function AgenticPage() {
 
       {active === "portfolio" && (
       <section id="portfolio" className="pt-28 pb-20 max-w-5xl mx-auto px-6">
-        <SectionHeading>Portfolio</SectionHeading>
+        <SectionHeading>Portfolio (Sample CIM)</SectionHeading>
         <div className="mt-1">
-          <PortfolioProjects />
+          <PortfolioPdf />
         </div>
-      </section>
-      )}
-
-      {active === "blog" && (
-      <section id="blog" className="pt-28 pb-20 max-w-5xl mx-auto px-6">
-        <div className="flex items-start justify-between gap-4 flex-wrap mb-8">
-          <SectionHeading>Daily Log</SectionHeading>
-        </div>
-        <DailyLog />
       </section>
       )}
 
@@ -130,13 +120,12 @@ export default function AgenticPage() {
               </span>
             </div>
             <h2 className="text-3xl md:text-4xl font-semibold leading-tight mb-4 text-white" style={{ fontFamily: FONT_HEAD }}>
-              Financial
+              Investment Banking
               <br />
-              <span className="font-light text-white/60">Automation roles.</span>
+              <span className="font-light text-white/60">Roles.</span>
             </h2>
             <p className="text-sm text-white/60 leading-relaxed max-w-md">
-              Looking for roles in financial automation, or data engineering within financial
-              services — where financial knowledge and Python skills combine to eliminate manual processes.
+              Looking for roles in Investment Banking — M&amp;A, ECM, DCM — where financial knowledge and Python skills combine to eliminate manual processes.
             </p>
           </div>
 
@@ -171,7 +160,7 @@ export default function AgenticPage() {
 
       <footer className="border-t px-6 py-5 max-w-5xl mx-auto flex items-center justify-between" style={{ borderColor: "rgba(0,108,180,0.14)" }}>
         <span className="text-xs" style={{ color: MUTED_FG, fontFamily: FONT_MONO }}>© 2025 Jieun Son</span>
-        <span className="text-xs" style={{ color: MUTED_FG, fontFamily: FONT_MONO }}>Seoul · Financial Automation · IB Operations</span>
+        <span className="text-xs" style={{ color: MUTED_FG, fontFamily: FONT_MONO }}>Seoul · Investment Banking · Financial Automation</span>
       </footer>
     </div>
   )
