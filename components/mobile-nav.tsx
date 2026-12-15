@@ -7,6 +7,7 @@ const NAV_ITEMS = [
   { label: "About Me",  id: "about" },
   { label: "Resume",    id: "resume" },
   { label: "Portfolio (Sample CIM)", id: "portfolio" },
+  { label: "Vlog", id: "vlog" },
 ]
 
 function GitHubIcon({ size = 13 }: { size?: number }) {

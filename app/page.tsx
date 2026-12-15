@@ -5,6 +5,7 @@ import { MapPin, Mail, Linkedin, Github, ExternalLink } from "lucide-react"
 import { MobileNav } from "@/components/mobile-nav"
 import { Resume } from "@/components/resume"
 import { PortfolioPdf } from "@/components/portfolio-pdf"
+import { Vlog } from "@/components/vlog"
 import { SectionHeading, SectionLabel } from "@/components/section-label"
 import { PRIMARY, FOREGROUND, MUTED_FG, FONT_HEAD, FONT_MONO, GITHUB_URL, LINKEDIN_URL, PANEL_BG } from "@/components/theme"
 
@@ -106,6 +107,15 @@ export default function AgenticPage() {
         <SectionHeading>Portfolio (Sample CIM)</SectionHeading>
         <div className="mt-1">
           <PortfolioPdf />
+        </div>
+      </section>
+      )}
+
+      {active === "vlog" && (
+      <section id="vlog" className="pt-28 pb-20 max-w-5xl mx-auto px-6">
+        <SectionHeading>Vlog</SectionHeading>
+        <div className="mt-10">
+          <Vlog />
         </div>
       </section>
       )}
