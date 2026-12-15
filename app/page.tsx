@@ -41,7 +41,7 @@ export default function AgenticPage() {
             <div className="flex items-center gap-2.5 mb-4">
               <div className="h-px w-5" style={{ backgroundColor: PRIMARY }} />
               <span className="text-[10px] tracking-[0.22em] uppercase font-semibold" style={{ color: PRIMARY, fontFamily: FONT_MONO }}>
-                Your own IB Agent
+                Your Own Financial Agent
               </span>
             </div>
             <h1 className="text-4xl md:text-5xl font-semibold leading-tight mb-1 tracking-tight" style={{ fontFamily: FONT_HEAD, color: FOREGROUND }}>
