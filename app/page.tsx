@@ -39,7 +39,6 @@ export default function AgenticPage() {
         <div className="pt-28">
           <div className="max-w-5xl mx-auto px-6 pb-14 sm:pb-16">
             <div className="flex items-center gap-2.5 mb-4">
-              <div className="h-px w-5" style={{ backgroundColor: PRIMARY }} />
               <span className="text-[10px] tracking-[0.22em] uppercase font-semibold" style={{ color: PRIMARY, fontFamily: FONT_MONO }}>
                 Your Own Financial Agent
               </span>
