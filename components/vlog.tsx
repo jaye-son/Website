@@ -1,3 +1,6 @@
+"use client"
+
+import { useState } from "react"
 import { PRIMARY, FOREGROUND, MUTED_FG, FONT_HEAD, FONT_MONO, PANEL_BG } from "@/components/theme"
 
 // 새 글은 이 배열 맨 위에 추가하면 됩니다.
@@ -46,36 +49,58 @@ const POSTS = [
   },
 ]
 
+const PAGE_SIZE = 9
+
 export function Vlog() {
-  return (
-    <div className="flex flex-col gap-8">
-      {POSTS.map((post) => (
-        <article
-          key={post.title}
-          className="rounded-xl p-6 sm:p-8"
-          style={{ backgroundColor: PANEL_BG }}
-        >
-          <p className="text-[11px] tracking-[0.18em] uppercase mb-2" style={{ color: PRIMARY, fontFamily: FONT_MONO }}>
-            {post.date}
-          </p>
-          <h3 className="text-xl sm:text-2xl font-semibold leading-snug mb-5" style={{ fontFamily: FONT_HEAD, color: FOREGROUND }}>
-            {post.title}
-          </h3>
+  const [page, setPage] = useState(0)
+  const [openTitle, setOpenTitle] = useState<string | null>(null)
+  const pageCount = Math.max(1, Math.ceil(POSTS.length / PAGE_SIZE))
+  const visible = POSTS.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE)
+  const openPost = POSTS.find((p) => p.title === openTitle)
+
+  if (openPost) {
+    return (
+      <div className="flex flex-col gap-6">
+        <button onClick={() => setOpenTitle(null)} className="self-start text-sm underline" style={{ color: PRIMARY }}>
+          ← 목록으로
+        </button>
+        <article className="rounded-xl p-6 sm:p-8" style={{ backgroundColor: PANEL_BG }}>
+          <p className="text-[11px] tracking-[0.18em] uppercase mb-2" style={{ color: PRIMARY, fontFamily: FONT_MONO }}>{openPost.date}</p>
+          <h3 className="text-xl sm:text-2xl font-semibold leading-snug mb-5" style={{ fontFamily: FONT_HEAD, color: FOREGROUND }}>{openPost.title}</h3>
           <div className="flex flex-col gap-4">
-            {post.body.map((paragraph, i) => (
-              <p key={i} className="text-sm leading-relaxed whitespace-pre-line" style={{ color: FOREGROUND }}>
-                {paragraph}
-              </p>
+            {openPost.body.map((paragraph, i) => (
+              <p key={i} className="text-sm leading-relaxed whitespace-pre-line" style={{ color: FOREGROUND }}>{paragraph}</p>
             ))}
           </div>
           <p className="text-xs mt-6" style={{ color: MUTED_FG }}>
             출처:{" "}
-            <a href={post.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#006CB4]">
-              {post.sourceLabel}
-            </a>
+            <a href={openPost.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#006CB4]">{openPost.sourceLabel}</a>
           </p>
         </article>
-      ))}
+      </div>
+    )
+  }
+
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {visible.map((post) => (
+          <article key={post.title} onClick={() => setOpenTitle(post.title)} className="rounded-xl p-5 cursor-pointer" style={{ backgroundColor: PANEL_BG }}>
+            <p className="text-[11px] tracking-[0.18em] uppercase mb-2" style={{ color: PRIMARY, fontFamily: FONT_MONO }}>{post.date}</p>
+            <h3 className="text-base font-semibold leading-snug mb-3" style={{ fontFamily: FONT_HEAD, color: FOREGROUND }}>{post.title}</h3>
+            <p className="text-sm leading-relaxed whitespace-pre-line line-clamp-6" style={{ color: MUTED_FG }}>
+              {post.body.slice(0, 4).join("\n")}
+            </p>
+          </article>
+        ))}
+      </div>
+      {pageCount > 1 && (
+        <div className="flex items-center justify-center gap-4">
+          <button disabled={page === 0} onClick={() => setPage(page - 1)} className="text-sm underline disabled:opacity-40" style={{ color: PRIMARY }}>이전</button>
+          <span className="text-sm" style={{ color: MUTED_FG }}>{page + 1} / {pageCount}</span>
+          <button disabled={page >= pageCount - 1} onClick={() => setPage(page + 1)} className="text-sm underline disabled:opacity-40" style={{ color: PRIMARY }}>다음</button>
+        </div>
+      )}
     </div>
   )
 }
