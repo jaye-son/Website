@@ -41,7 +41,7 @@ export default function AgenticPage() {
             <div className="flex items-center gap-2.5 mb-4">
               <div className="h-px w-5" style={{ backgroundColor: PRIMARY }} />
               <span className="text-[10px] tracking-[0.22em] uppercase font-semibold" style={{ color: PRIMARY, fontFamily: FONT_MONO }}>
-                Investment Banking · Financial Automation
+                Your own IB Agent
               </span>
             </div>
             <h1 className="text-4xl md:text-5xl font-semibold leading-tight mb-1 tracking-tight" style={{ fontFamily: FONT_HEAD, color: FOREGROUND }}>
@@ -124,7 +124,6 @@ export default function AgenticPage() {
         <div className="max-w-5xl mx-auto px-6 grid md:grid-cols-[2fr_1fr] gap-12 items-start">
           <div>
             <div className="flex items-center gap-3 mb-5">
-              <div className="h-px w-8 bg-white/30" />
               <span className="text-[10px] tracking-[0.22em] uppercase font-medium text-white/50" style={{ fontFamily: FONT_MONO }}>
                 Open to Work
               </span>
@@ -135,7 +134,7 @@ export default function AgenticPage() {
               <span className="font-light text-white/60">Roles.</span>
             </h2>
             <p className="text-sm text-white/60 leading-relaxed max-w-md">
-              Looking for roles in Investment Banking — M&amp;A, ECM, DCM — where financial knowledge and Python skills combine to eliminate manual processes.
+              Looking to support M&amp;A, ECM, DCM!
             </p>
           </div>
 

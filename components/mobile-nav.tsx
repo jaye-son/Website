@@ -54,7 +54,7 @@ export function MobileNav({ active, onNavigate }: { active: string; onNavigate: 
         <button
           onClick={() => goTo("about")}
           className="text-base tracking-tight font-black"
-          style={{ color: PRIMARY, fontFamily: FONT_HEAD }}
+          style={{ color: "#0A2540", fontFamily: FONT_HEAD }}
         >
           Jieun Son
         </button>

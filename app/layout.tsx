@@ -10,13 +10,13 @@ const inter = Inter({ weight: ["300", "400", "500", "600"], subsets: ["latin"], 
 const jetbrainsMono = JetBrains_Mono({ weight: ["400", "500"], subsets: ["latin"], variable: "--font-jetbrains-mono" });
 
 export const metadata: Metadata = {
-  title: 'Jieun Jaye Son Portfolio',
-  description: 'Portfolio of Jaye Son.',
+  title: 'Jieun Jaye Son - Your Financial Agent',
+  description: 'Your own IB Agent. Automate Financial Data without Hallucination.',
   keywords: ['Jaye Son', 'portfolio', 'design', 'engineering'],
   authors: [{ name: 'Jaye Son' }],
   openGraph: {
-    title: 'Jieun Jaye Son Portfolio',
-    description: 'Portfolio of Jaye Son.',
+    title: 'Jieun Jaye Son - Your Financial Agent',
+    description: 'Your own IB Agent. Automate Financial Data without Hallucination.',
     type: 'website',
     url: 'https://jaye-son.com',
     images: [{ url: 'https://jaye-son.com/og.jpg' }],
@@ -25,8 +25,8 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     images: ['https://jaye-son.com/og.jpg'],
-    title: 'Jieun Jaye Son Portfolio',
-    description: 'Portfolio of Jaye Son.',
+    title: 'Jieun Jaye Son - Your Financial Agent',
+    description: 'Your own IB Agent. Automate Financial Data without Hallucination.',
   },
   icons: {
     icon: [
