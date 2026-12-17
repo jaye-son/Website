@@ -6,6 +6,29 @@ import { PRIMARY, FOREGROUND, MUTED_FG, FONT_HEAD, FONT_MONO, PANEL_BG } from "@
 // 새 글은 이 배열 맨 위에 추가하면 됩니다.
 const POSTS = [
   {
+    date: "2026-12-17",
+    title: "영국 금리 한 표 차이로 동결",
+    body: [
+      "오늘 영국이 금리 올릴 거라고 시장이 80% 확신했음.",
+      "결과는 동결.",
+      "총재 한 명이 동결 쪽에 서서 인상 막았기 때문.",
+      "유럽은 예상대로 올렸음.",
+      "예금금리 2.75%, 올해 세 번째 인상.",
+      "물가 3.7%니까 안 올리면 이상한 것.",
+      "미국도 지난주 올렸음.",
+      "다 올리는데 영국만 멈춘 이유는?",
+      "영국 물가가 3.6%로 예상보다 (살짝) 낮게 나왔음.",
+      "그래서 \"연속으로 또 올릴 증거는 부족하다\"는 판단. (흠..)",
+      "대신 2월 인상 가능성은 열어뒀음.",
+      "BUT",
+      "올릴 줄 알고 파운드 샀는데 동결 나오니까 파운드는 떨어짐.",
+      "한줄 요약: 물가 목표는 2% 아니었던가..?",
+      "Reuters: https://www.reuters.com/business/finance/bank-england-wrong-foots-investors-by-holding-rates-could-move-february-2026-12-17/",
+    ],
+    sourceLabel: "뉴시스",
+    sourceUrl: "https://mobile.newsis.com/view_amp.html?ar_id=NISX20261217_0003914098",
+  },
+  {
     date: "2026-12-16",
     title: "회사가 몰래 주식 팔고 싶을 땐?",
     body: [
